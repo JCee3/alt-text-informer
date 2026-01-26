@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alt Text Informer</title>
+    <link href="styles.css" rel="stylesheet"/>
+</head>
+<body id="altTextInformerBody">
+<div class="borderedSection">
+    <h1>Alt Text Informer</h1>
+    <p>
+        Alt text is a vital and bare minimum accessibility measure, yet is so often omitted, or unhelpful.
+        It can be difficult to check at a glance whether a page has appropriate alt text.</p>
+    <p>
+        This bookmarklet aims to help with that, by allowing all images on a page to be overlaid with their alt text. The bookmarklet first scrolls to the bottom of the page to ensure that lazy-loading images are present before processing them.
+    </p>
+    <p>
+        Please be aware that alt text can be present but unsatisfactory - this is for the user to determine and can't be detected by the bookmarklet.
+        An example of this is alt text with the value "Hey big saver" when the image depicts the front page of a magazine, that has a photograph of a bowl of stew emblazoned with the phrase "Bowl them over".
+    </p>
+    <p>
+        N.B. The bookmarklet currently cannot handle carousels or videos suitably, and will not detect spans or divs with the "background-image" CSS property (which should never be used for non-decorative images). These are focus areas for the future, but the bookmarklet can still be of significant value in its current state.
+    </p>
+    <p>
+        The page has example images with various alt text permutations so you can test the bookmarklet out. There will be at least one "correct" example and at least one incorrect example for each context.
+    </p>
+</div>
+<div class="borderedSection">
+    <h2>Bookmarklet</h2>
+    <p>To save and use the bookmarklet, either drag the link below to your Bookmarks Bar of your browser, or right-click and copy the link address, then create a new bookmark through your Bookmark Manager and paste the link address into the URL field.</p>
+    <p><a href="" id="bookmarkLink">Alt Text Informer</a></p>
+</div>
+<div class="borderedSection">
+    <h2>Example Images</h2>
+    <div class="allImages">
+        <h3>Mouse in Hands</h3>
+        <div class="flexImageRow">
+            <div class="stackedTitleAndImage"><span>No basic alt</span><img class="mouseInHands" id="noBasicAltMouseInHands" src="images/MouseInHands.jpeg"></div>
+            <div class="stackedTitleAndImage"><span>Punctuation-only alt</span><img alt="." class="mouseInHands" id="punctuationOnlyAltMouseInHands" src="images/MouseInHands.jpeg"></div>
+            <div class="stackedTitleAndImage"><span>Empty alt</span><img alt="" class="mouseInHands" id="emptyAltMouseInHands" src="images/MouseInHands.jpeg"></div>
+            <div class="stackedTitleAndImage"><span>Vague alt</span><img alt="animal" class="mouseInHands" id="vagueAltMouseInHands" src="images/MouseInHands.jpeg"></div>
+            <div class="stackedTitleAndImage"><span>Incorrect alt</span><img alt="Summer holiday deals" class="mouseInHands" id="incorrectAltMouseInHands" src="images/MouseInHands.jpeg"></div>
+            <div class="stackedTitleAndImage"><span>Correct alt</span><img alt="Pink-eyed white mouse standing in cupped hands." class="mouseInHands" id="correctAltMouseInHands" src="images/MouseInHands.jpeg"></div>
+            <div class="stackedTitleAndImage"><span>Aria-hidden image</span><img alt="This alt won't be detected." aria-hidden="true" class="mouseInHands" id="ariaHiddenMouseInHands" src="images/MouseInHands.jpeg"></div>
+        </div>
+        <h3>Felted Mouse</h3>
+        <div class="flexImageRow">
+            <div class="stackedTitleAndImage"><span>Misleading alt</span><img alt="Mouse standing up holding daffodil in front paws" class="feltedMouse" id="misleadingAltFeltedMouse" src="images/FeltedMouse.jpeg"></div>
+            <div class="stackedTitleAndImage"><span>Correct alt</span><img alt="Brown and white felted toy mouse standing up holding real daffodil in front paws" class="feltedMouse" id="correctAltFeltedMouse" src="images/FeltedMouse.jpeg"></div>
+        </div>
+        <h3>Mouse Chart</h3>
+        <div class="flexImageRow">
+            <div class="stackedTitleAndImage">
+                <span>No alt on image in figure</span>
+                <figure>
+                    <img alt="" class="mouseLifespanChart" id="noAltImageMouseLifespanChart" src="images/MouseLifespanChart.jpeg">
+                    <figcaption>The average lifespan of different varieties of UK mice, based on UK sources<sup><a href="#references">[1]</a></sup>.
+                    </figcaption>
+                </figure>
+            </div>
+            <div class="stackedTitleAndImage">
+                <span>Alt text and figcaption are duplicates</span>
+                <figure>
+                    <img alt="The average lifespan of different varieties of UK mice, based on UK sources" class="mouseLifespanChart" id="duplicateAltMouseLifespanChart" src="images/MouseLifespanChart.jpeg">
+                    <figcaption>The average lifespan of different varieties of UK mice, based on UK sources<sup><a href="#references">[1]</a></sup>.
+                    </figcaption>
+                </figure>
+            </div>
+            <div class="stackedTitleAndImage">
+                <span>Correct alt text and figcaption</span>
+                <p class="altTextInformerNote">N.B. There are multiple ways to address the need for longer text descriptions (since alt text should be kept relatively short). When dealing with &lt;figure&gt; elements, an appropriate approach can be to provide the information inside the &lt;figcaption&gt; element, structured suitably and possibly including a table of the relevant data.</p>
+                <figure role="group">
+                    <img alt="Bar chart of the average lifespans of the Wild House Mouse, Pet/Fancy Mouse, and Harvest Mouse, with the Pet/Fancy mouse having the greatest average lifespan. Described in detail below." class="mouseLifespanChart" id="correctAltMouseLifespanChart" src="images/MouseLifespanChart.jpeg">
+                    <figcaption>
+                        <h4>UK Mouse Lifespan Overview</h4>
+                        <p>The chart shows the average lifespan of different varieties of UK mice, based on UK sources<sup><a href="#references">[1]</a></sup>.</p>
+                        <table>
+                            <caption>Collated data on mouse lifespans</caption>
+                            <thead>
+                            <tr>
+                                <th>Mouse Type</th>
+                                <th>Average Lifespan</th>
+                                <th>Typical Range (Years)</th>
+                                <th>Source(s)</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>Wild house mouse (<em>Mus musculus</em>)</td>
+                                <td>1.0 year</td>
+                                <td>0.5 – 1.5 years (few survive beyond 6 months; some reach up to ~18 months)</td>
+                                <td>The Wildlife Trusts (average 1 year); PTES (low survival beyond 6 months; up to ~18 months) </td>
+                            </tr>
+                            <tr>
+                                <td>Pet / fancy mouse (UK)</td>
+                                <td>2.0 years (mid‑point)</td>
+                                <td>1 – 3 years</td>
+                                <td>PDSA and RVC (1–3 years); RSPCA (typically about 3 years) </td>
+                            </tr>
+                            <tr>
+                                <td>Harvest mouse (<em>Micromys minutus</em>)</td>
+                                <td>1.5 years</td>
+                                <td>Up to ~1.5 years (≈18 months)</td>
+                                <td>The Wildlife Trusts (1.5 years); Mammal Society & PTES (lifespan up to 18 months) </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</div>
+<div>
+<div class="borderedSection" id="references">
+    <h2>References</h2>
+    <p>Below are the references for the data cited in the chart.</p>
+    <ul>
+        <li>People's Trust for Endangered Species (n.d.) House mouse. Available at: https://ptes.org/get-informed/facts-figures/house-mouse/ (Accessed: 3 October 2025).</li>
+        <li>People's Trust for Endangered Species (n.d.) Harvest mouse. Available at: https://ptes.org/get-informed/facts-figures/harvest-mouse/ (Accessed: 3 October 2025).</li>
+        <li>PDSA (n.d.) Mice as pets. Available at: https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/mice-as-pets (Accessed: 3 October 2025).</li>
+        <li>Royal Veterinary College (2022) Mouse care factsheet. Available at: https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Mouse-care-and-advice-Dec-2022-NS.pdf (Accessed: 3 October 2025).</li>
+        <li>RSPCA (2011) Mice: Good practice for housing and care. Available at: https://science.rspca.org.uk/documents/1494935/9042554/Mice+%282011%29+%28PDF+479KB%29.pdf (Accessed: 3 October 2025).</li>
+        <li>The Wildlife Trusts (n.d.) House mouse. Available at: https://www.wildlifetrusts.org/wildlife-explorer/mammals/house-mouse (Accessed: 3 October 2025).</li>
+        <li>Mammal Society (n.d.) Harvest mouse. Available at: https://mammal.org.uk/british-mammals/harvest-mouse (Accessed: 3 October 2025).</li>
+    </ul>
+</div>
+</div>
+</body>
+<script>
+    function minifyJS(code) {
+        return code
+            .replace(/\/\*[\s\S]*?\*\//g, "") // remove block comments
+            .replace(/\/\/.*$/gm, "")         // remove single-line comments
+            .replace(/\n+/g, " ")             // collapse newlines
+            .replace(/\s{2,}/g, " ")          // collapse spaces
+            .trim();
+    }
+
+    function updateImages() {
+        const isLocal = window.location.hostname === 'localhost';
+        const localImagesPath = "images/";
+        const gitHubPagesPath = "https://raw.githubusercontent.com/JCee3/alt-text-informer/refs/heads/main/images/";
+        function setSrcOnAllElementsBySource(className, fileName) {
+            const elements = document.getElementsByClassName(className);
+            const path = `${isLocal ? localImagesPath : gitHubPagesPath}${fileName}`;
+            Array.from(elements).map((element) => element.setAttribute("src", path));
+        }
+        setSrcOnAllElementsBySource("mouseInHands", "MouseInHands.jpeg");
+        setSrcOnAllElementsBySource("feltedMouse", "FeltedMouse.jpeg");
+        setSrcOnAllElementsBySource("mouseLifespanChart", "MouseLifespanChart.png");
+    }
+    updateImages();
+
+    // Simplify?
+    let altTextInformerCode = "";
+    fetch("./AltTextInformer.js")
+        .then(res => res.text())
+        .then(code => {
+            altTextInformerCode = code;
+            const minimalCode = minifyJS(altTextInformerCode);
+            const encoded = encodeURIComponent(minimalCode);
+            const bookmarkLink = document.getElementById("bookmarkLink");
+            bookmarkLink.href = `${decodeURIComponent(encoded)}`;
+        })
+        .catch(err => {
+            alert("Could not load AltTextInformer.js: " + err);
+        });
+
+</script>
+</html>

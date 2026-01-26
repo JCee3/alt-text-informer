@@ -1,0 +1,98 @@
+
+:root {
+    --blue: rgb(0, 83, 159);
+}
+
+#altTextInformerBody h1,
+#altTextInformerBody h2,
+#altTextInformerBody h3,
+#altTextInformerBody p {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+#altTextInformerBody h1,
+#altTextInformerBody h2 {
+    margin-top: 10px;
+}
+
+#altTextInformerBody h3 {
+    margin-top: 1.2rem;
+}
+
+#altTextInformerBody {
+    font-family: "TESCO Modern", Arial, sans-serif;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.borderedSection {
+    border: var(--blue) solid 2px;
+    border-radius: 25px;
+    padding: 12px 10px;
+    margin-bottom: 10px;
+}
+
+#altTextInformerBody .flexImageRow {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    max-width: 100%;
+}
+
+#altTextInformerBody .stackedTitleAndImage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 0.5rem;
+}
+
+#altTextInformerBody .stackedTitleAndImage span {
+    font-size: 1.15rem;
+    margin-bottom: 0.75em;
+    text-align: center;
+}
+
+#altTextInformerBody .stackedTitleAndImage img {
+    max-width: 18rem;
+    max-height: 18rem;
+}
+
+#altTextInformerBody .stackedTitleAndImage .mouseLifespanChart {
+    border: 1px solid var(--blue);
+    max-width: 24rem;
+    max-height: 24rem;
+}
+
+#altTextInformerBody .stackedTitleAndImage figcaption {
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+.altTextInformerNote {
+    font-style: italic;
+    max-width: 40rem;
+    margin: 0.5rem auto;
+    text-align: left;
+}
+
+#altTextInformerBody #references {
+    word-break: break-word;
+}
+
+#bookmarkLink {
+    color: rgb(0, 83, 159);
+    display: block;
+    font-size: 20px;
+    margin: 0 auto;
+    text-align: center;
+    width: 30rem;
+}
+
+#bookmarkLink:hover {
+    text-decoration: none;
+}
